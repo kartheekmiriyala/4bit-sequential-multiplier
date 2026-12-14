@@ -1,0 +1,22 @@
+# Simulation binaries & tool work directories
+sim/*.vvp
+sim/sim_out
+work/
+xsim.dir/
+.Xil/
+*.jou
+*.log
+*.pb
+*.wdb
+*.wlf
+modelsim.ini
+transcript
+
+# OS / editor scratch files
+.DS_Store
+Thumbs.db
+*~
+*.bak
+*.tmp
+*.swp
+__pycache__/

@@ -1,0 +1,39 @@
+# Command: iverilog -Wall -o sim/sim_out.vvp rtl/datapath_ma.v rtl/controlpath_ma.v rtl/top_mul_add.v tb/tb_top_mul_add.v
+# Compile Warnings/Errors: 0
+# Execution: vvp sim/sim_out.vvp
+
+VCD info: dumpfile sim/wave.vcd opened for output.
+======================================================================
+ 4-BIT SEQUENTIAL MULTIPLIER (top_mul_add) - VERIFICATION SUITE
+======================================================================
+
+--- 1. Directed Corner Cases ---
+Test:  0 x  0 | Exp Prod:   0, Act Prod:   0 | Exp Cycles:  2, Act Cycles:  2 | [ PASS ]
+Test:  0 x  7 | Exp Prod:   0, Act Prod:   0 | Exp Cycles:  9, Act Cycles:  9 | [ PASS ]
+Test:  8 x  0 | Exp Prod:   0, Act Prod:   0 | Exp Cycles:  2, Act Cycles:  2 | [ PASS ]
+Test:  1 x  1 | Exp Prod:   1, Act Prod:   1 | Exp Cycles:  3, Act Cycles:  3 | [ PASS ]
+Test:  1 x 15 | Exp Prod:  15, Act Prod:  15 | Exp Cycles: 17, Act Cycles: 17 | [ PASS ]
+Test: 15 x  1 | Exp Prod:  15, Act Prod:  15 | Exp Cycles:  3, Act Cycles:  3 | [ PASS ]
+
+--- 2. Maximum Product Case (8-bit Boundary) ---
+Test: 15 x 15 | Exp Prod: 225, Act Prod: 225 | Exp Cycles: 17, Act Cycles: 17 | [ PASS ]
+
+--- 3. Commutativity & Cycle Latency Scaling (b + 2) ---
+Test:  3 x 12 | Exp Prod:  36, Act Prod:  36 | Exp Cycles: 14, Act Cycles: 14 | [ PASS ]
+Test: 12 x  3 | Exp Prod:  36, Act Prod:  36 | Exp Cycles:  5, Act Cycles:  5 | [ PASS ]
+
+--- 4. Mid-Computation Input Stability (a_reg Isolation) ---
+Test:  3 x  4 (inputs changed mid-run to 15 x 15) | Exp Prod:  12, Act Prod:  12 | Exp Cycles:  6, Act Cycles:  6 | [ PASS ]
+Test:  9 x  6 (inputs changed mid-run to  0 x  0) | Exp Prod:  54, Act Prod:  54 | Exp Cycles:  8, Act Cycles:  8 | [ PASS ]
+
+--- 5. Synchronous Reset Recovery Mid-Run ---
+Test: Mid-run synchronous reset assert        | prod=  0, done=0 (cleared to IDLE) | [ PASS ]
+Test:  7 x  6 | Exp Prod:  42, Act Prod:  42 | Exp Cycles:  8, Act Cycles:  8 | [ PASS ]
+
+--- 6. Exhaustive 256-Vector Sweep (0..15 x 0..15) ---
+Exhaustive Sweep Summary: 256 / 256 PASSED, 0 FAILED
+
+======================================================================
+ TOTAL TESTS: 269 | PASSED: 269 | FAILED: 0
+======================================================================
+tb/tb_top_mul_add.v:273: $finish called at 36085000 (1ps)
